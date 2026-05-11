@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title> Spike Survivor </title>
+        <script src="https://simplycodingcourses.com/files/simplyjs/simply.js"></script>
+        <script>
+            function start(){
+            sjs.open();
+            
+            //Background
+            var background = new sjs.Image("Images/background.png");
+            background.setSize(sjs.getWidth(), sjs.getHeight());
+
+            //Text and Score Display
+            var gameoverText = new sjs.Text("YOU WIN!!!", 48, "blue");
+            gameoverText.centerH().offset(0,25);
+
+            var scoreText = new sjs.Text("Your Score: ", 24, "black");
+            scoreText.setText("Final Score: " + localStorage.getItem("score"));
+            scoreText.centerH().offset(0,100);
+
+            //Button
+            var startBtn = new sjs.Button("Try Again", function(){
+                window.location = "index.html";
+            });
+            startBtn.center();
+
+
+            
+
+        }
+        </script>
+    </head>
+    <body onload="start()">
+        <h1> Spike Survivor </h1>
+        <div id="target" style="margin:auto;background:grey;"></div>
+    </body>
+</html>

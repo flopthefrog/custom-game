@@ -1,0 +1,43 @@
+<html>
+    <head>
+        <title> Spike Survivor </title>
+        <script src="https://simplycodingcourses.com/files/simply.js"></script>
+        
+        <script>
+
+            var difficulty = []
+            
+            function start(){
+                sjs.open("target",800,500);
+
+                //Background
+                var background = new sjs.Image("Images/background.png");
+                background.setSize(sjs.getWidth(), sjs.getHeight()); 
+
+                //Text
+                var menuText = new sjs.Text("Main Menu", 36, "blue");
+                menuText.centerH().offset(0, 20);
+                var gameText = new sjs.Text("Run and Jump to dodge the spikes! Survive for 30 seconds!",28,"red");
+                gameText.centerH().offset(0, 100);
+                var gameText2 = new sjs.Text("See how long you can survive for!", 28, "red");
+                gameText2.centerH().offset(0,160)
+                var infoText = new sjs.Text("Created by James Shetlar", 20, "black");
+                infoText.bottom().centerH().offset(0, -20);
+                
+            
+                //Start Game Button
+                var startBtn = new sjs.Button("Start", function(){
+                    window.location = "game.html";
+                });
+                startBtn.center();
+            } //end start
+        </script>
+
+
+    </head>
+    <body onload="start()">
+        <h1> Spike Survivor </h1>
+
+        <div id="target" style="margin:auto;background:grey;"></div>
+    </body>
+</html> 

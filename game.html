@@ -1,0 +1,122 @@
+<html>
+    <head>
+        <title> Spike Survivor </title>
+        <script src="https://simplycodingcourses.com/files/simply.js"></script>
+        
+        <script>
+            
+            var difficulty = localStorage.getItem("difficulty");
+            console.log(difficulty);
+            function start(){
+                sjs.open("target",800,500);
+
+                //Background
+                var background = new sjs.Image("Images/background.png");
+                background.setSize(sjs.getWidth(), sjs.getHeight()); 
+
+                //Player Properties (Credit to Fly on Pixsel)
+                var player = new sjs.Image("Images/player.png");
+                player.type = "player";
+                player.setSize(90,90);
+                player.setGravity(4);
+                player.friction = 0.3;
+                player.accel = 0.2;
+                player.noBounds = true;
+                player.bottom();
+
+                //Player Movement 
+                sjs.keyDown(RIGHT_KEY, function(){
+                    player.pushRight(2);
+                    player.node.style.transform = "scaleX(-1)";
+                });
+                sjs.keyDown(LEFT_KEY, function(){
+                    player.pushLeft(2);
+                    player.node.style.transform = "scaleX(1)";
+                });
+
+                //Player Jumping
+                var canJump = true;
+                sjs.keyDown(UP_KEY, function(){
+                    if(canJump == true){
+                        canJump = false;
+                        player.pushUp(40);
+                        player.pushDown(5);
+                    }
+                });
+
+                //Player Collisions - Game Window
+                sjs.onHit("player", "bottom_screen", function(x,y){
+                    sjs.stoppedBy(x,y);
+                    canJump = true;
+                });
+
+                sjs.onHit("player", ["right_screen", "left_screen", "top_screen"], function(x,y){
+                    sjs.stoppedBy(x,y);
+                });
+
+                //Spike Properties
+                //Horizontal Spikes
+                setInterval(function(){
+                    var wallSpike = new sjs.Image("Images/H_spike.png");
+                    wallSpike.type = "wallSpike";
+                    wallSpike.setSize(70,70);
+                    wallSpike.noBounds = true;
+                    wallSpike.friction = 0;
+                    wallSpike.pushLeft(5);
+                    wallSpike.moveTo(sjs.getWidth(),wallSpike.getClamp().y);
+                },3000);
+                
+                //Vertical Spikes
+                setInterval(function(){
+                    var topSpike = new sjs.Image("Images/V_spike.png");
+                    topSpike.type = "topSpike";
+                    topSpike.setSize(70,70);
+                    topSpike.noBounds = true;
+                    topSpike.friction = 0;
+                    topSpike.pushDown(5);
+                    topSpike.moveTo(Math.random()* (topSpike.getClamp().x), -topSpike.getHeight());
+
+                },1000);
+
+                //Screen Offsets
+                sjs.right_screen.offset(200);
+                sjs.top_screen.offset(200);
+
+                //Score
+                var score = 0;
+                var scoreText = new sjs.Text("Score: 0", 24, "black");
+                scoreText.centerH();
+                setInterval(function(){
+                    score = score + 1;
+                    scoreText.setText("Score: " + score);
+                    localStorage.setItem("score", score);
+                },1000);
+
+                //Spike Collisions
+                sjs.onHit("player", ["wallSpike", "topSpike"], function(x,y){
+                    x.destroy();
+                    if(score < 30){
+                        window.location = "gameover.html";
+                    }
+                    else{
+                        window.location = "win.html";
+                    }
+                });
+
+                sjs.onHit(["wallSpike", "topSpike"], ["left_screen", "bottom_screen"], function(x,y){
+                    x.destroy();
+                },1000);
+
+
+
+            } //end start
+        </script>
+
+
+    </head>
+    <body onload="start()">
+        <h1> Spike Survivor </h1>
+
+        <div id="target" style="margin:auto;background:grey;"></div>
+    </body>
+</html>
